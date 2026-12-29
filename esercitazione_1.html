@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esercitazione 1 — Primi passi (quesiti mirati) — Quinta LES</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+  <style>:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --amber-soft: #fffbeb;
+  --green-soft: #ecfdf5;
+  --rose: #e11d48;
+  --radius: 14px;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+header.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.nav-back { color: #dbeafe; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.nav-back:hover { color: #ffffff; text-decoration: underline; }
+.badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.2); color: #ffffff;
+}
+.badge-1 { background: #10b981; }
+.badge-2 { background: #0284c7; }
+.badge-3 { background: #7c3aed; }
+.badge-4 { background: #e11d48; }
+header.hero h1 { margin: 4px 0 6px; font-size: 1.65rem; line-height: 1.25; }
+header.hero p { margin: 0; color: #dbeafe; font-size: 0.98rem; }
+.toolbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 18px; margin-bottom: 20px; box-shadow: var(--shadow); font-size: 0.93rem; color: var(--muted);
+}
+button.btn, a.btn {
+  display: inline-block; cursor: pointer; border: 1px solid transparent; border-radius: 9px;
+  padding: 7px 14px; font-size: 0.9rem; font-weight: 600; font-family: inherit; text-decoration: none;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+button.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-ghost { background: #f8fafc; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: #e2e8f0; }
+.btn-hint { background: var(--amber-soft); color: #92400e; border-color: #fcd34d; }
+.btn-hint:hover { background: #fef3c7; }
+.btn-sol { background: var(--green-soft); color: #065f46; border-color: #6ee7b7; }
+.btn-sol:hover { background: #d1fae5; }
+.btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+.fn-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.fn-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+}
+.fn-header h2 { margin: 0; font-size: 1.2rem; }
+.diff-pill {
+  font-size: 0.78rem; font-weight: 700; color: #334155; background: #f1f5f9;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+}
+.prompt-text { margin: 0 0 14px; font-size: 1rem; color: #1e293b; }
+.formula-banner {
+  background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 12px;
+  padding: 16px 20px; text-align: center; font-size: 1.45rem; margin-bottom: 18px; overflow-x: auto;
+}
+.checklist-wrap { margin-bottom: 18px; }
+.checklist-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; font-weight: 600;
+}
+.progress-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+.checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; font-size: 0.88rem; cursor: pointer; user-select: none;
+}
+.check-item input { accent-color: var(--primary); width: 16px; height: 16px; }
+.check-item.done { background: #eff6ff; border-color: #93c5fd; color: #1e40af; text-decoration: line-through; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.panel { display: none; border-radius: 10px; padding: 14px 16px; margin-top: 10px; font-size: 0.96rem; }
+.panel.open { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.panel-hint { background: var(--amber-soft); border: 1px solid #fcd34d; color: #451a03; }
+.panel-hint strong.tag { color: #b45309; }
+.panel-sol { background: #f8fafc; border: 1px solid #cbd5e1; padding: 18px 20px; }
+.sol-title { margin: 0 0 12px; color: #065f46; font-size: 1.05rem; }
+.sol-step { border-left: 3px solid #94a3b8; padding: 4px 0 4px 14px; margin-bottom: 14px; }
+.sol-step h4 { margin: 0 0 4px; font-size: 0.95rem; color: #1e293b; }
+.sol-step p, .sol-step ul { margin: 4px 0; }
+.sol-step ul { padding-left: 20px; }
+.sign-table-wrap { max-width: 500px; margin: 10px 0 4px; }
+.graph-box { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 10px 0 16px; }
+.graph-box.prompt-graph { max-width: 560px; margin-left: auto; margin-right: auto; }
+.graph-controls {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 8px; font-size: 0.85rem; color: var(--muted);
+}
+.graph-svg .sign-zones { opacity: 1; transition: opacity 0.2s ease; }
+.graph-svg.hide-zones .sign-zones { opacity: 0; }
+.graph-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-swatch { width: 18px; height: 3px; display: inline-block; }
+.leg-blue { background: #2563eb; }
+.leg-red { border-top: 2px dashed #e11d48; height: 0; }
+.leg-teal { border-top: 2px dashed #0d9488; height: 0; }
+.leg-hatch {
+  width: 14px; height: 11px; border: 1px solid #cbd5e1;
+  background: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(148,163,184,0.55) 3px, rgba(148,163,184,0.55) 4px);
+}
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.index-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow); text-decoration: none; color: inherit;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.index-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.index-card h2 { margin: 10px 0 6px; font-size: 1.15rem; }
+.index-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+.index-fns { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font-size: 0.93rem; margin-bottom: 14px; }
+.index-fns div { padding: 3px 0; }
+.index-cta { font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+footer.page-foot { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+.pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+@media print {
+  body { background: #fff; }
+  .toolbar, .actions, .pager, .nav-back, .graph-controls button { display: none !important; }
+  .fn-card { box-shadow: none; break-inside: avoid; }
+  header.hero { background: #fff; color: #000; border: 1px solid #000; box-shadow: none; }
+  header.hero p { color: #333; }
+}</style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <a class="nav-back" href="index.html">← Tutte le esercitazioni</a>
+        <span class="badge badge-1">Livello Base</span>
+      </div>
+      <h1>Esercitazione 1 — Primi passi (quesiti mirati)</h1>
+      <p>Quattro brevi quesiti per allenare i singoli passi dello studio di funzione, sia dal grafico sia con i calcoli.</p>
+    </header>
+    <div class="toolbar">
+      <span><strong>Consegna:</strong> Ogni quesito chiede solo alcuni passi dello studio: leggi bene la richiesta e spunta ci&#242; che sei riuscito a svolgere.</span>
+    </div>
+            <section class="fn-card" id="card-1A">
+          <div class="fn-header">
+            <h2>Quesito 1A — Lettura del grafico (funzione fratta)</h2>
+            <span class="diff-pill">Base</span>
+          </div>
+          <p class="prompt-text">Osserva il grafico della funzione \(y = f(x)\) qui sotto e determina <strong>senza fare calcoli</strong>: dominio, intersezioni con gli assi, segno, limiti agli estremi del dominio ed equazioni degli asintoti.</p>
+<div class="graph-box prompt-graph"><svg id="pg1a" viewBox="0 0 520 340" width="100%" class="graph-svg" role="img" aria-label="Grafico da leggere - Quesito 1A">
+<defs>
+<clipPath id="clip-pg1a"><rect x="42" y="22" width="456" height="286"/></clipPath>
+<pattern id="hatch-pg1a" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.3" opacity="0.48"/></pattern>
+</defs>
+<rect x="42" y="22" width="456" height="286" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="61.0" y1="22" x2="61.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="99.0" y1="22" x2="99.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="137.0" y1="22" x2="137.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="175.0" y1="22" x2="175.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="213.0" y1="22" x2="213.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="251.0" y1="22" x2="251.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="289.0" y1="22" x2="289.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="327.0" y1="22" x2="327.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="365.0" y1="22" x2="365.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="403.0" y1="22" x2="403.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="441.0" y1="22" x2="441.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="479.0" y1="22" x2="479.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="296.1" x2="498" y2="296.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="272.3" x2="498" y2="272.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="248.4" x2="498" y2="248.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="224.6" x2="498" y2="224.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="200.8" x2="498" y2="200.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="176.9" x2="498" y2="176.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="153.1" x2="498" y2="153.1" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="129.3" x2="498" y2="129.3" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="105.4" x2="498" y2="105.4" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="81.6" x2="498" y2="81.6" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="57.8" x2="498" y2="57.8" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="33.9" x2="498" y2="33.9" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="176.9" x2="506" y2="176.9" stroke="#334155" stroke-width="1.6"/>
+<polygon points="508,176.9 500,172.9 500,180.9" fill="#334155"/>
+<text x="510" y="180.9" font-size="13" font-style="italic" font-family="serif" fill="#1e293b">x</text>
+<line x1="251.0" y1="308" x2="251.0" y2="14" stroke="#334155" stroke-width="1.6"/>
+<polygon points="251.0,12 247.0,20 255.0,20" fill="#334155"/>
+<text x="258.0" y="18" font-size="13" font-style="italic" font-family="serif" fill="#1e293b">y</text>
+<line x1="61.0" y1="173.9" x2="61.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="61.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-5</text>
+<line x1="99.0" y1="173.9" x2="99.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="99.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-4</text>
+<line x1="137.0" y1="173.9" x2="137.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="137.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-3</text>
+<line x1="175.0" y1="173.9" x2="175.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="175.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-2</text>
+<line x1="213.0" y1="173.9" x2="213.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="213.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-1</text>
+<line x1="289.0" y1="173.9" x2="289.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="289.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">1</text>
+<line x1="327.0" y1="173.9" x2="327.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="327.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">2</text>
+<line x1="365.0" y1="173.9" x2="365.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="365.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">3</text>
+<line x1="403.0" y1="173.9" x2="403.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="403.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">4</text>
+<line x1="441.0" y1="173.9" x2="441.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="441.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">5</text>
+<line x1="479.0" y1="173.9" x2="479.0" y2="179.9" stroke="#334155" stroke-width="1"/>
+<text x="479.0" y="190.9" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">6</text>
+<line x1="248.0" y1="296.1" x2="254.0" y2="296.1" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="299.6" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-5</text>
+<line x1="248.0" y1="272.3" x2="254.0" y2="272.3" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="275.8" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-4</text>
+<line x1="248.0" y1="248.4" x2="254.0" y2="248.4" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="251.9" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-3</text>
+<line x1="248.0" y1="224.6" x2="254.0" y2="224.6" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="228.1" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-2</text>
+<line x1="248.0" y1="200.8" x2="254.0" y2="200.8" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="204.3" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-1</text>
+<line x1="248.0" y1="153.1" x2="254.0" y2="153.1" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="156.6" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">1</text>
+<line x1="248.0" y1="129.3" x2="254.0" y2="129.3" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="132.8" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">2</text>
+<line x1="248.0" y1="105.4" x2="254.0" y2="105.4" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="108.9" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">3</text>
+<line x1="248.0" y1="81.6" x2="254.0" y2="81.6" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="85.1" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">4</text>
+<line x1="248.0" y1="57.8" x2="254.0" y2="57.8" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="61.3" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">5</text>
+<line x1="248.0" y1="33.9" x2="254.0" y2="33.9" stroke="#334155" stroke-width="1"/>
+<text x="244.0" y="37.4" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">6</text>
+<text x="245.0" y="189.9" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">O</text>
+<g clip-path="url(#clip-pg1a)">
+<line x1="289.0" y1="22" x2="289.0" y2="308" stroke="#e11d48" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="42" y1="153.1" x2="498" y2="153.1" stroke="#0d9488" stroke-width="1.7" stroke-dasharray="6,4"/>
+</g>
+<g clip-path="url(#clip-pg1a)">
+<path d="M 42.00 164.08 L 42.59 164.11 L 43.17 164.14 L 43.76 164.16 L 44.35 164.19 L 44.94 164.22 L 45.52 164.24 L 46.11 164.27 L 46.70 164.30 L 47.29 164.32 L 47.87 164.35 L 48.46 164.38 L 49.05 164.41 L 49.64 164.43 L 50.22 164.46 L 50.81 164.49 L 51.40 164.52 L 51.99 164.55 L 52.57 164.58 L 53.16 164.60 L 53.75 164.63 L 54.33 164.66 L 54.92 164.69 L 55.51 164.72 L 56.10 164.75 L 56.68 164.78 L 57.27 164.81 L 57.86 164.84 L 58.45 164.87 L 59.03 164.90 L 59.62 164.93 L 60.21 164.96 L 60.80 164.99 L 61.38 165.02 L 61.97 165.05 L 62.56 165.08 L 63.15 165.11 L 63.73 165.14 L 64.32 165.18 L 64.91 165.21 L 65.49 165.24 L 66.08 165.27 L 66.67 165.30 L 67.26 165.34 L 67.84 165.37 L 68.43 165.40 L 69.02 165.43 L 69.61 165.47 L 70.19 165.50 L 70.78 165.53 L 71.37 165.57 L 71.96 165.60 L 72.54 165.64 L 73.13 165.67 L 73.72 165.70 L 74.31 165.74 L 74.89 165.77 L 75.48 165.81 L 76.07 165.84 L 76.65 165.88 L 77.24 165.91 L 77.83 165.95 L 78.42 165.99 L 79.00 166.02 L 79.59 166.06 L 80.18 166.09 L 80.77 166.13 L 81.35 166.17 L 81.94 166.21 L 82.53 166.24 L 83.12 166.28 L 83.70 166.32 L 84.29 166.36 L 84.88 166.39 L 85.47 166.43 L 86.05 166.47 L 86.64 166.51 L 87.23 166.55 L 87.81 166.59 L 88.40 166.63 L 88.99 166.67 L 89.58 166.71 L 90.16 166.75 L 90.75 166.79 L 91.34 166.83 L 91.93 166.87 L 92.51 166.91 L 93.10 166.95 L 93.69 166.99 L 94.28 167.04 L 94.86 167.08 L 95.45 167.12 L 96.04 167.16 L 96.63 167.21 L 97.21 167.25 L 97.80 167.29 L 98.39 167.34 L 98.98 167.38 L 99.56 167.43 L 100.15 167.47 L 100.74 167.52 L 101.32 167.56 L 101.91 167.61 L 102.50 167.65 L 103.09 167.70 L 103.67 167.74 L 104.26 167.79 L 104.85 167.84 L 105.44 167.88 L 106.02 167.93 L 106.61 167.98 L 107.20 168.03 L 107.79 168.08 L 108.37 168.13 L 108.96 168.17 L 109.55 168.22 L 110.14 168.27 L 110.72 168.32 L 111.31 168.37 L 111.90 168.42 L 112.48 168.48 L 113.07 168.53 L 113.66 168.58 L 114.25 168.63 L 114.83 168.68 L 115.42 168.74 L 116.01 168.79 L 116.60 168.84 L 117.18 168.90 L 117.77 168.95 L 118.36 169.01 L 118.95 169.06 L 119.53 169.12 L 120.12 169.17 L 120.71 169.23 L 121.30 169.28 L 121.88 169.34 L 122.47 169.40 L 123.06 169.46 L 123.64 169.51 L 124.23 169.57 L 124.82 169.63 L 125.41 169.69 L 125.99 169.75 L 126.58 169.81 L 127.17 169.87 L 127.76 169.93 L 128.34 170.00 L 128.93 170.06 L 129.52 170.12 L 130.11 170.18 L 130.69 170.25 L 131.28 170.31 L 131.87 170.37 L 132.46 170.44 L 133.04 170.50 L 133.63 170.57 L 134.22 170.64 L 134.80 170.70 L 135.39 170.77 L 135.98 170.84 L 136.57 170.91 L 137.15 170.98 L 137.74 171.05 L 138.33 171.12 L 138.92 171.19 L 139.50 171.26 L 140.09 171.33 L 140.68 171.40 L 141.27 171.47 L 141.85 171.55 L 142.44 171.62 L 143.03 171.70 L 143.62 171.77 L 144.20 171.85 L 144.79 171.92 L 145.38 172.00 L 145.96 172.08 L 146.55 172.16 L 147.14 172.24 L 147.73 172.32 L 148.31 172.40 L 148.90 172.48 L 149.49 172.56 L 150.08 172.64 L 150.66 172.72 L 151.25 172.81 L 151.84 172.89 L 152.43 172.98 L 153.01 173.06 L 153.60 173.15 L 154.19 173.24 L 154.78 173.33 L 155.36 173.41 L 155.95 173.50 L 156.54 173.59 L 157.12 173.69 L 157.71 173.78 L 158.30 173.87 L 158.89 173.97 L 159.47 174.06 L 160.06 174.16 L 160.65 174.25 L 161.24 174.35 L 161.82 174.45 L 162.41 174.55 L 163.00 174.65 L 163.59 174.75 L 164.17 174.85 L 164.76 174.95 L 165.35 175.06 L 165.94 175.16 L 166.52 175.27 L 167.11 175.37 L 167.70 175.48 L 168.28 175.59 L 168.87 175.70 L 169.46 175.81 L 170.05 175.92 L 170.63 176.04 L 171.22 176.15 L 171.81 176.27 L 172.40 176.38 L 172.98 176.50 L 173.57 176.62 L 174.16 176.74 L 174.75 176.86 L 175.33 176.99 L 175.92 177.11 L 176.51 177.24 L 177.10 177.36 L 177.68 177.49 L 178.27 177.62 L 178.86 177.75 L 179.44 177.88 L 180.03 178.02 L 180.62 178.15 L 181.21 178.29 L 181.79 178.43 L 182.38 178.57 L 182.97 178.71 L 183.56 178.85 L 184.14 179.00 L 184.73 179.14 L 185.32 179.29 L 185.91 179.44 L 186.49 179.59 L 187.08 179.74 L 187.67 179.90 L 188.26 180.05 L 188.84 180.21 L 189.43 180.37 L 190.02 180.53 L 190.60 180.70 L 191.19 180.86 L 191.78 181.03 L 192.37 181.20 L 192.95 181.37 L 193.54 181.55 L 194.13 181.72 L 194.72 181.90 L 195.30 182.08 L 195.89 182.26 L 196.48 182.45 L 197.07 182.64 L 197.65 182.83 L 198.24 183.02 L 198.83 183.21 L 199.42 183.41 L 200.00 183.61 L 200.59 183.82 L 201.18 184.02 L 201.77 184.23 L 202.35 184.44 L 202.94 184.65 L 203.53 184.87 L 204.11 185.09 L 204.70 185.31 L 205.29 185.54 L 205.88 185.77 L 206.46 186.00 L 207.05 186.24 L 207.64 186.48 L 208.23 186.72 L 208.81 186.97 L 209.40 187.22 L 209.99 187.47 L 210.58 187.73 L 211.16 187.99 L 211.75 188.26 L 212.34 188.52 L 212.93 188.80 L 213.51 189.08 L 214.10 189.36 L 214.69 189.65 L 215.27 189.94 L 215.86 190.23 L 216.45 190.53 L 217.04 190.84 L 217.62 191.15 L 218.21 191.47 L 218.80 191.79 L 219.39 192.11 L 219.97 192.45 L 220.56 192.78 L 221.15 193.13 L 221.74 193.48 L 222.32 193.83 L 222.91 194.19 L 223.50 194.56 L 224.09 194.94 L 224.67 195.32 L 225.26 195.71 L 225.85 196.11 L 226.43 196.51 L 227.02 196.92 L 227.61 197.34 L 228.20 197.77 L 228.78 198.20 L 229.37 198.65 L 229.96 199.10 L 230.55 199.56 L 231.13 200.04 L 231.72 200.52 L 232.31 201.01 L 232.90 201.51 L 233.48 202.02 L 234.07 202.55 L 234.66 203.08 L 235.25 203.63 L 235.83 204.19 L 236.42 204.76 L 237.01 205.34 L 237.59 205.94 L 238.18 206.55 L 238.77 207.17 L 239.36 207.81 L 239.94 208.47 L 240.53 209.14 L 241.12 209.83 L 241.71 210.53 L 242.29 211.26 L 242.88 212.00 L 243.47 212.76 L 244.06 213.54 L 244.64 214.34 L 245.23 215.16 L 245.82 216.00 L 246.41 216.87 L 246.99 217.76 L 247.58 218.68 L 248.17 219.62 L 248.75 220.59 L 249.34 221.59 L 249.93 222.62 L 250.52 223.69 L 251.10 224.78 L 251.69 225.91 L 252.28 227.07 L 252.87 228.28 L 253.45 229.52 L 254.04 230.80 L 254.63 232.13 L 255.22 233.51 L 255.80 234.93 L 256.39 236.40 L 256.98 237.93 L 257.57 239.52 L 258.15 241.16 L 258.74 242.87 L 259.33 244.65 L 259.91 246.50 L 260.50 248.42 L 261.09 250.43 L 261.68 252.52 L 262.26 254.71 L 262.85 256.99 L 263.44 259.38 L 264.03 261.88 L 264.61 264.50 L 265.20 267.25 L 265.79 270.14 L 266.38 273.18 L 266.96 276.38 L 267.55 279.75 L 268.14 283.32 L 268.73 287.09 L 269.31 291.09 L 269.90 295.34 L 270.49 299.85 L 271.07 304.66 L 271.66 309.79 L 272.25 315.29 L 272.84 321.18 L 273.42 327.52 L 274.01 334.36 L 274.60 341.75 L 275.19 343.75 L 275.77 343.75 L 276.36 343.75 L 276.95 343.75 L 277.54 343.75 L 278.12 343.75 L 278.71 343.75 L 279.30 343.75 L 279.89 343.75 L 280.47 343.75 L 281.06 343.75 L 281.65 343.75 L 282.23 343.75 L 282.82 343.75 L 283.41 343.75 L 284.00 343.75 L 284.58 343.75 L 285.17 343.75 L 285.76 343.75 L 286.35 343.75" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 291.79 -13.75 L 292.29 -13.75 L 292.78 -13.75 L 293.28 -13.75 L 293.78 -13.75 L 294.27 -13.75 L 294.77 -13.75 L 295.27 -13.75 L 295.76 -13.75 L 296.26 -13.75 L 296.76 -13.75 L 297.25 -13.75 L 297.75 -13.75 L 298.25 -13.75 L 298.75 -13.75 L 299.24 -13.75 L 299.74 -13.75 L 300.24 -13.75 L 300.73 -13.75 L 301.23 -13.75 L 301.73 -13.75 L 302.22 -13.75 L 302.72 -13.75 L 303.22 -13.75 L 303.71 -13.75 L 304.21 -13.75 L 304.71 -13.75 L 305.20 -13.75 L 305.70 -9.60 L 306.20 -4.90 L 306.70 -0.46 L 307.19 3.73 L 307.69 7.70 L 308.19 11.47 L 308.68 15.04 L 309.18 18.44 L 309.68 21.68 L 310.17 24.76 L 310.67 27.71 L 311.17 30.52 L 311.66 33.20 L 312.16 35.77 L 312.66 38.24 L 313.15 40.60 L 313.65 42.87 L 314.15 45.05 L 314.65 47.14 L 315.14 49.15 L 315.64 51.09 L 316.14 52.96 L 316.63 54.76 L 317.13 56.50 L 317.63 58.17 L 318.12 59.79 L 318.62 61.36 L 319.12 62.87 L 319.61 64.33 L 320.11 65.75 L 320.61 67.13 L 321.11 68.46 L 321.60 69.75 L 322.10 71.00 L 322.60 72.21 L 323.09 73.39 L 323.59 74.53 L 324.09 75.65 L 324.58 76.73 L 325.08 77.78 L 325.58 78.80 L 326.07 79.80 L 326.57 80.77 L 327.07 81.71 L 327.56 82.63 L 328.06 83.53 L 328.56 84.40 L 329.06 85.25 L 329.55 86.08 L 330.05 86.89 L 330.55 87.69 L 331.04 88.46 L 331.54 89.21 L 332.04 89.95 L 332.53 90.67 L 333.03 91.38 L 333.53 92.07 L 334.02 92.74 L 334.52 93.40 L 335.02 94.04 L 335.52 94.67 L 336.01 95.29 L 336.51 95.89 L 337.01 96.49 L 337.50 97.07 L 338.00 97.63 L 338.50 98.19 L 338.99 98.74 L 339.49 99.27 L 339.99 99.80 L 340.48 100.31 L 340.98 100.81 L 341.48 101.31 L 341.97 101.79 L 342.47 102.27 L 342.97 102.74 L 343.47 103.20 L 343.96 103.65 L 344.46 104.09 L 344.96 104.53 L 345.45 104.95 L 345.95 105.37 L 346.45 105.79 L 346.94 106.19 L 347.44 106.59 L 347.94 106.98 L 348.43 107.37 L 348.93 107.75 L 349.43 108.12 L 349.93 108.49 L 350.42 108.85 L 350.92 109.20 L 351.42 109.55 L 351.91 109.90 L 352.41 110.23 L 352.91 110.57 L 353.40 110.90 L 353.90 111.22 L 354.40 111.54 L 354.89 111.85 L 355.39 112.16 L 355.89 112.46 L 356.38 112.76 L 356.88 113.06 L 357.38 113.35 L 357.88 113.64 L 358.37 113.92 L 358.87 114.20 L 359.37 114.47 L 359.86 114.74 L 360.36 115.01 L 360.86 115.27 L 361.35 115.53 L 361.85 115.79 L 362.35 116.04 L 362.84 116.29 L 363.34 116.54 L 363.84 116.78 L 364.34 117.02 L 364.83 117.25 L 365.33 117.49 L 365.83 117.72 L 366.32 117.94 L 366.82 118.17 L 367.32 118.39 L 367.81 118.61 L 368.31 118.83 L 368.81 119.04 L 369.30 119.25 L 369.80 119.46 L 370.30 119.66 L 370.79 119.87 L 371.29 120.07 L 371.79 120.26 L 372.29 120.46 L 372.78 120.65 L 373.28 120.85 L 373.78 121.03 L 374.27 121.22 L 374.77 121.41 L 375.27 121.59 L 375.76 121.77 L 376.26 121.95 L 376.76 122.12 L 377.25 122.30 L 377.75 122.47 L 378.25 122.64 L 378.75 122.81 L 379.24 122.98 L 379.74 123.14 L 380.24 123.30 L 380.73 123.46 L 381.23 123.62 L 381.73 123.78 L 382.22 123.94 L 382.72 124.09 L 383.22 124.25 L 383.71 124.40 L 384.21 124.55 L 384.71 124.69 L 385.20 124.84 L 385.70 124.99 L 386.20 125.13 L 386.70 125.27 L 387.19 125.41 L 387.69 125.55 L 388.19 125.69 L 388.68 125.83 L 389.18 125.96 L 389.68 126.10 L 390.17 126.23 L 390.67 126.36 L 391.17 126.49 L 391.66 126.62 L 392.16 126.75 L 392.66 126.87 L 393.16 127.00 L 393.65 127.12 L 394.15 127.24 L 394.65 127.37 L 395.14 127.49 L 395.64 127.60 L 396.14 127.72 L 396.63 127.84 L 397.13 127.96 L 397.63 128.07 L 398.12 128.19 L 398.62 128.30 L 399.12 128.41 L 399.61 128.52 L 400.11 128.63 L 400.61 128.74 L 401.11 128.85 L 401.60 128.95 L 402.10 129.06 L 402.60 129.17 L 403.09 129.27 L 403.59 129.37 L 404.09 129.48 L 404.58 129.58 L 405.08 129.68 L 405.58 129.78 L 406.07 129.88 L 406.57 129.97 L 407.07 130.07 L 407.57 130.17 L 408.06 130.26 L 408.56 130.36 L 409.06 130.45 L 409.55 130.55 L 410.05 130.64 L 410.55 130.73 L 411.04 130.82 L 411.54 130.91 L 412.04 131.00 L 412.53 131.09 L 413.03 131.18 L 413.53 131.26 L 414.02 131.35 L 414.52 131.44 L 415.02 131.52 L 415.52 131.61 L 416.01 131.69 L 416.51 131.78 L 417.01 131.86 L 417.50 131.94 L 418.00 132.02 L 418.50 132.10 L 418.99 132.18 L 419.49 132.26 L 419.99 132.34 L 420.48 132.42 L 420.98 132.50 L 421.48 132.57 L 421.98 132.65 L 422.47 132.73 L 422.97 132.80 L 423.47 132.88 L 423.96 132.95 L 424.46 133.03 L 424.96 133.10 L 425.45 133.17 L 425.95 133.24 L 426.45 133.32 L 426.94 133.39 L 427.44 133.46 L 427.94 133.53 L 428.43 133.60 L 428.93 133.67 L 429.43 133.74 L 429.93 133.80 L 430.42 133.87 L 430.92 133.94 L 431.42 134.01 L 431.91 134.07 L 432.41 134.14 L 432.91 134.20 L 433.40 134.27 L 433.90 134.33 L 434.40 134.40 L 434.89 134.46 L 435.39 134.52 L 435.89 134.59 L 436.38 134.65 L 436.88 134.71 L 437.38 134.77 L 437.88 134.83 L 438.37 134.89 L 438.87 134.95 L 439.37 135.01 L 439.86 135.07 L 440.36 135.13 L 440.86 135.19 L 441.35 135.25 L 441.85 135.31 L 442.35 135.37 L 442.84 135.42 L 443.34 135.48 L 443.84 135.54 L 444.34 135.59 L 444.83 135.65 L 445.33 135.70 L 445.83 135.76 L 446.32 135.81 L 446.82 135.87 L 447.32 135.92 L 447.81 135.98 L 448.31 136.03 L 448.81 136.08 L 449.30 136.13 L 449.80 136.19 L 450.30 136.24 L 450.79 136.29 L 451.29 136.34 L 451.79 136.39 L 452.29 136.44 L 452.78 136.49 L 453.28 136.54 L 453.78 136.59 L 454.27 136.64 L 454.77 136.69 L 455.27 136.74 L 455.76 136.79 L 456.26 136.84 L 456.76 136.89 L 457.25 136.94 L 457.75 136.98 L 458.25 137.03 L 458.75 137.08 L 459.24 137.12 L 459.74 137.17 L 460.24 137.22 L 460.73 137.26 L 461.23 137.31 L 461.73 137.35 L 462.22 137.40 L 462.72 137.44 L 463.22 137.49 L 463.71 137.53 L 464.21 137.58 L 464.71 137.62 L 465.20 137.66 L 465.70 137.71 L 466.20 137.75 L 466.70 137.79 L 467.19 137.84 L 467.69 137.88 L 468.19 137.92 L 468.68 137.96 L 469.18 138.00 L 469.68 138.05 L 470.17 138.09 L 470.67 138.13 L 471.17 138.17 L 471.66 138.21 L 472.16 138.25 L 472.66 138.29 L 473.16 138.33 L 473.65 138.37 L 474.15 138.41 L 474.65 138.45 L 475.14 138.49 L 475.64 138.53 L 476.14 138.56 L 476.63 138.60 L 477.13 138.64 L 477.63 138.68 L 478.12 138.72 L 478.62 138.75 L 479.12 138.79 L 479.61 138.83 L 480.11 138.87 L 480.61 138.90 L 481.11 138.94 L 481.60 138.98 L 482.10 139.01 L 482.60 139.05 L 483.09 139.08 L 483.59 139.12 L 484.09 139.16 L 484.58 139.19 L 485.08 139.23 L 485.58 139.26 L 486.07 139.30 L 486.57 139.33 L 487.07 139.37 L 487.57 139.40 L 488.06 139.43 L 488.56 139.47 L 489.06 139.50 L 489.55 139.54 L 490.05 139.57 L 490.55 139.60 L 491.04 139.64 L 491.54 139.67 L 492.04 139.70 L 492.53 139.73 L 493.03 139.77 L 493.53 139.80 L 494.02 139.83 L 494.52 139.86 L 495.02 139.90 L 495.52 139.93 L 496.01 139.96 L 496.51 139.99 L 497.01 140.02 L 497.50 140.05 L 498.00 140.08" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="175.0" cy="176.9" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="251.0" cy="224.6" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
+<div class="graph-legend"><span class="leg-item"><span class="leg-swatch leg-blue"></span> \(y = f(x)\)</span><span class="leg-item"><span class="leg-swatch leg-red"></span> Asintoto verticale</span><span class="leg-item"><span class="leg-swatch leg-teal"></span> Asintoto orizzontale</span></div></div>
+
+          <div class="checklist-wrap">
+            <div class="checklist-head">
+              <span>Spunta cosa sei riuscito a fare</span>
+              <span class="progress-text">0 / 5 completati</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" onchange="updateProgress('card-1A')"><span>Dominio</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1A')"><span>Intersezioni con gli assi</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1A')"><span>Segno della funzione</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1A')"><span>Limiti agli estremi</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1A')"><span>Asintoti V / O</span></label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 1" data-open-label="💡 Nascondi indizio 1"
+              onclick="togglePanel('h1-1A', this)">💡 Indizio 1</button>
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 2" data-open-label="💡 Nascondi indizio 2"
+              onclick="togglePanel('h2-1A', this)">💡 Indizio 2</button>
+            <button type="button" class="btn btn-sol"
+              data-closed-label="✅ Mostra soluzione" data-open-label="🔒 Nascondi soluzione"
+              onclick="togglePanel('sol-1A', this)">✅ Mostra soluzione</button>
+          </div>
+          <div id="h1-1A" class="panel panel-hint">
+            <strong class="tag">Indizio 1:</strong> La retta verticale tratteggiata rossa indica il valore di \(x\) escluso dal dominio (asintoto verticale). I pallini blu mostrano esattamente dove il grafico incontra l'asse \(x\) e l'asse \(y\).
+          </div>
+          <div id="h2-1A" class="panel panel-hint">
+            <strong class="tag">Indizio 2:</strong> Per il segno osserva in quali intervalli di \(x\) la curva sta <strong>sopra</strong> l'asse \(x\) (\(f(x)>0\)) e dove sta <strong>sotto</strong> (\(f(x)<0\)). Per \(x \to \pm\infty\) guarda a quale altezza si avvicina la curva rispetto alla retta verde tratteggiata.
+          </div>
+          <div id="sol-1A" class="panel panel-sol">
+            <h3 class="sol-title">Soluzione — Quesito 1A — Lettura del grafico (funzione fratta)</h3>
+            <div class="sol-step"><h4>Dominio</h4><div>Dal grafico si vede che la funzione è interrotta dalla retta verticale \(x = 1\): \[D = \mathbb{R} \setminus \{1\}\]</div></div>
+<div class="sol-step"><h4>Intersezioni con gli assi cartesiani</h4><div><ul><li>Asse \(x\): \(B(-2, 0)\).</li><li>Asse \(y\): \(A(0, -2)\).</li></ul></div></div>
+<div class="sol-step"><h4>Segno della funzione</h4><div><ul><li>\(f(x) > 0\) per \(x < -2\) oppure \(x > 1\) (curva sopra l'asse \(x\)).</li><li>\(f(x) = 0\) per \(x = -2\).</li><li>\(f(x) < 0\) per \(-2 < x < 1\) (curva sotto l'asse \(x\)).</li></ul></div></div>
+<div class="sol-step"><h4>Limiti agli estremi del dominio e asintoti</h4><div>\[\lim_{x \to 1^-} f(x) = -\infty \qquad \lim_{x \to 1^+} f(x) = +\infty \qquad \lim_{x \to \pm\infty} f(x) = 1\]<ul><li>Asintoto verticale: \(x = 1\).</li><li>Asintoto orizzontale: \(y = 1\).</li></ul></div></div>
+
+          </div>
+        </section>
+        <section class="fn-card" id="card-1B">
+          <div class="fn-header">
+            <h2>Quesito 1B — Classificazione, dominio, simmetrie e intersezioni</h2>
+            <span class="diff-pill">Base</span>
+          </div>
+          <p class="prompt-text">Per la funzione assegnata svolgi <strong>solo</strong> i primi quattro passi: classificazione, dominio, simmetrie e intersezioni con gli assi.</p>
+<div class="formula-banner">\[f(x) = \frac{2x}{x^2 + 1}\]</div>
+
+          <div class="checklist-wrap">
+            <div class="checklist-head">
+              <span>Spunta cosa sei riuscito a fare</span>
+              <span class="progress-text">0 / 4 completati</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" onchange="updateProgress('card-1B')"><span>Classificazione</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1B')"><span>Dominio</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1B')"><span>Simmetrie</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1B')"><span>Intersezioni con gli assi</span></label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 1" data-open-label="💡 Nascondi indizio 1"
+              onclick="togglePanel('h1-1B', this)">💡 Indizio 1</button>
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 2" data-open-label="💡 Nascondi indizio 2"
+              onclick="togglePanel('h2-1B', this)">💡 Indizio 2</button>
+            <button type="button" class="btn btn-sol"
+              data-closed-label="✅ Mostra soluzione" data-open-label="🔒 Nascondi soluzione"
+              onclick="togglePanel('sol-1B', this)">✅ Mostra soluzione</button>
+          </div>
+          <div id="h1-1B" class="panel panel-hint">
+            <strong class="tag">Indizio 1:</strong> Attenzione al denominatore \(x^2 + 1\): può mai diventare zero per un numero reale \(x\)? Per le simmetrie calcola \(f(-x)\) sostituendo \(-x\) al posto di \(x\). 
+          </div>
+          <div id="h2-1B" class="panel panel-hint">
+            <strong class="tag">Indizio 2:</strong> Il numeratore cambia segno quando sostituisci \(-x\), mentre il denominatore resta invariato: confronta \(f(-x)\) con \(-f(x)\). Per le intersezioni ricorda che una frazione si annulla quando si annulla il numeratore.
+          </div>
+          <div id="sol-1B" class="panel panel-sol">
+            <h3 class="sol-title">Soluzione — Quesito 1B — Classificazione, dominio, simmetrie e intersezioni</h3>
+            <div class="sol-step"><h4>1. Classificazione</h4><div>Funzione algebrica razionale fratta.</div></div>
+<div class="sol-step"><h4>2. Dominio</h4><div>\[x^2 + 1 \neq 0 \quad \forall x \in \mathbb{R} \implies D = \mathbb{R}\]</div></div>
+<div class="sol-step"><h4>3. Simmetrie</h4><div>\[f(-x) = \frac{2(-x)}{(-x)^2 + 1} = -\frac{2x}{x^2 + 1} = -f(x)\] La funzione è <strong>dispari</strong> (simmetrica rispetto all'origine).</div></div>
+<div class="sol-step"><h4>4. Intersezioni con gli assi cartesiani</h4><div><ul><li>Asse \(y\) (\(x=0\)): \(f(0) = \frac{0}{1} = 0 \implies O(0, 0)\).</li><li>Asse \(x\) (\(y=0\)): \(2x = 0 \implies x = 0 \implies O(0, 0)\).</li></ul></div></div>
+
+          </div>
+        </section>
+        <section class="fn-card" id="card-1C">
+          <div class="fn-header">
+            <h2>Quesito 1C — Segno, limiti e asintoti</h2>
+            <span class="diff-pill">Base+</span>
+          </div>
+          <p class="prompt-text">Per la funzione assegnata trova il dominio, studia il <strong>segno</strong>, calcola i <strong>limiti</strong> agli estremi del dominio e individua eventuali <strong>asintoti</strong> verticali e orizzontali.</p>
+<div class="formula-banner">\[f(x) = \frac{x - 3}{x + 2}\]</div>
+
+          <div class="checklist-wrap">
+            <div class="checklist-head">
+              <span>Spunta cosa sei riuscito a fare</span>
+              <span class="progress-text">0 / 4 completati</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" onchange="updateProgress('card-1C')"><span>Dominio</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1C')"><span>Studio del segno</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1C')"><span>Limiti agli estremi</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1C')"><span>Asintoti V / O</span></label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 1" data-open-label="💡 Nascondi indizio 1"
+              onclick="togglePanel('h1-1C', this)">💡 Indizio 1</button>
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 2" data-open-label="💡 Nascondi indizio 2"
+              onclick="togglePanel('h2-1C', this)">💡 Indizio 2</button>
+            <button type="button" class="btn btn-sol"
+              data-closed-label="✅ Mostra soluzione" data-open-label="🔒 Nascondi soluzione"
+              onclick="togglePanel('sol-1C', this)">✅ Mostra soluzione</button>
+          </div>
+          <div id="h1-1C" class="panel panel-hint">
+            <strong class="tag">Indizio 1:</strong> Poni il denominatore \(x + 2 \neq 0\) per il dominio. Sostituendo \(x = -2\) al numeratore ottieni \(-5 \neq 0\), quindi non c'è forma indeterminata \(0/0\). 
+          </div>
+          <div id="h2-1C" class="panel panel-hint">
+            <strong class="tag">Indizio 2:</strong> Nella tabella del segno metti in ordine \(-2\) e \(3\). Per i limiti a \(\pm\infty\) guarda il rapporto tra i termini di grado massimo \(\frac{x}{x}\).
+          </div>
+          <div id="sol-1C" class="panel panel-sol">
+            <h3 class="sol-title">Soluzione — Quesito 1C — Segno, limiti e asintoti</h3>
+            <div class="sol-step"><h4>Dominio</h4><div>\[x + 2 \neq 0 \implies D = \mathbb{R} \setminus \{-2\}\]</div></div>
+<div class="sol-step"><h4>Studio del segno</h4><div>\(N(x) = x - 3 \ge 0 \implies x \ge 3\); \(D(x) = x + 2 > 0 \implies x > -2\). Quindi \(f(x) > 0\) per \(x < -2\) o \(x > 3\), \(f(x) = 0\) per \(x = 3\), \(f(x) < 0\) per \(-2 < x < 3\). </div><div class="sign-table-wrap"><svg viewBox="0 0 480 148" width="100%" class="sign-table-svg" role="img" aria-label="Tabella del segno">
+<rect x="0" y="0" width="480" height="148" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="92" y1="30" x2="466" y2="30" stroke="#334155" stroke-width="1.4"/>
+<polygon points="468,30 461,26.5 461,33.5" fill="#334155"/>
+<text x="214.0" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif">-2</text>
+<line x1="214.0" y1="30" x2="214.0" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="336.0" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif">3</text>
+<line x1="336.0" y1="30" x2="336.0" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="14" y="53.0" font-size="12" font-weight="600" fill="#334155" font-family="system-ui, sans-serif">N: x−3</text>
+<line x1="96.0" y1="49.0" x2="210.0" y2="49.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,5"/>
+<line x1="218.0" y1="49.0" x2="332.0" y2="49.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,5"/>
+<line x1="340.0" y1="49.0" x2="454.0" y2="49.0" stroke="#059669" stroke-width="2.4"/>
+<circle cx="336.0" cy="49.0" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="14" y="87.0" font-size="12" font-weight="600" fill="#334155" font-family="system-ui, sans-serif">D: x+2</text>
+<line x1="96.0" y1="83.0" x2="210.0" y2="83.0" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="6,5"/>
+<line x1="218.0" y1="83.0" x2="332.0" y2="83.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="340.0" y1="83.0" x2="454.0" y2="83.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="209.5" y1="78.5" x2="218.5" y2="87.5" stroke="#e11d48" stroke-width="2.2"/>
+<line x1="218.5" y1="78.5" x2="209.5" y2="87.5" stroke="#e11d48" stroke-width="2.2"/>
+<line x1="12" y1="100" x2="468" y2="100" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="14" y="121.0" font-size="12" font-weight="700" fill="#1d4ed8" font-family="system-ui, sans-serif">f(x)</text>
+<rect x="140.0" y="106.0" width="26" height="22" rx="5" fill="#dcfce7"/>
+<text x="153.0" y="122.0" font-size="15" font-weight="700" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif">+</text>
+<rect x="262.0" y="106.0" width="26" height="22" rx="5" fill="#fee2e2"/>
+<text x="275.0" y="122.0" font-size="15" font-weight="700" text-anchor="middle" fill="#991b1b" font-family="system-ui, sans-serif">−</text>
+<rect x="384.0" y="106.0" width="26" height="22" rx="5" fill="#dcfce7"/>
+<text x="397.0" y="122.0" font-size="15" font-weight="700" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif">+</text>
+<line x1="209.5" y1="112.5" x2="218.5" y2="121.5" stroke="#e11d48" stroke-width="2.2"/>
+<line x1="218.5" y1="112.5" x2="209.5" y2="121.5" stroke="#e11d48" stroke-width="2.2"/>
+<circle cx="336.0" cy="117.0" r="5.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="336.0" y="120.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif">0</text>
+</svg>
+</div></div>
+<div class="sol-step"><h4>Limiti agli estremi del dominio</h4><div>\[\lim_{x \to -2^-} \frac{x-3}{x+2} = \frac{-5}{0^-} = +\infty \qquad \lim_{x \to -2^+} \frac{x-3}{x+2} = \frac{-5}{0^+} = -\infty\]\[\lim_{x \to \pm\infty} \frac{x-3}{x+2} = \lim_{x \to \pm\infty} \frac{x}{x} = 1\]</div></div>
+<div class="sol-step"><h4>Asintoti verticali e orizzontali</h4><div><ul><li>Asintoto verticale: \(x = -2\).</li><li>Asintoto orizzontale: \(y = 1\).</li></ul></div></div>
+
+          </div>
+        </section>
+        <section class="fn-card" id="card-1D">
+          <div class="fn-header">
+            <h2>Quesito 1D — Lettura del grafico (simmetria e andamento)</h2>
+            <span class="diff-pill">Base</span>
+          </div>
+          <p class="prompt-text">Osserva il grafico della funzione \(y = f(x)\) qui sotto e determina: dominio, simmetrie, intersezioni con gli assi, segno, limiti per \(x \to \pm\infty\) ed eventuali asintoti.</p>
+<div class="graph-box prompt-graph"><svg id="pg1d" viewBox="0 0 520 340" width="100%" class="graph-svg" role="img" aria-label="Grafico da leggere - Quesito 1D">
+<defs>
+<clipPath id="clip-pg1d"><rect x="42" y="22" width="456" height="286"/></clipPath>
+<pattern id="hatch-pg1d" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1.3" opacity="0.48"/></pattern>
+</defs>
+<rect x="42" y="22" width="456" height="286" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="67.3" y1="22" x2="67.3" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="118.0" y1="22" x2="118.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="168.7" y1="22" x2="168.7" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="219.3" y1="22" x2="219.3" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="270.0" y1="22" x2="270.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="320.7" y1="22" x2="320.7" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="371.3" y1="22" x2="371.3" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="422.0" y1="22" x2="422.0" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="472.7" y1="22" x2="472.7" y2="308" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="295.0" x2="498" y2="295.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="269.0" x2="498" y2="269.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="243.0" x2="498" y2="243.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="217.0" x2="498" y2="217.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="191.0" x2="498" y2="191.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="165.0" x2="498" y2="165.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="139.0" x2="498" y2="139.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="113.0" x2="498" y2="113.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="87.0" x2="498" y2="87.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="61.0" x2="498" y2="61.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="35.0" x2="498" y2="35.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<line x1="42" y1="165.0" x2="506" y2="165.0" stroke="#334155" stroke-width="1.6"/>
+<polygon points="508,165.0 500,161.0 500,169.0" fill="#334155"/>
+<text x="510" y="169.0" font-size="13" font-style="italic" font-family="serif" fill="#1e293b">x</text>
+<line x1="270.0" y1="308" x2="270.0" y2="14" stroke="#334155" stroke-width="1.6"/>
+<polygon points="270.0,12 266.0,20 274.0,20" fill="#334155"/>
+<text x="277.0" y="18" font-size="13" font-style="italic" font-family="serif" fill="#1e293b">y</text>
+<line x1="67.3" y1="162.0" x2="67.3" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="67.3" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-4</text>
+<line x1="118.0" y1="162.0" x2="118.0" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="118.0" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-3</text>
+<line x1="168.7" y1="162.0" x2="168.7" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="168.7" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-2</text>
+<line x1="219.3" y1="162.0" x2="219.3" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="219.3" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">-1</text>
+<line x1="320.7" y1="162.0" x2="320.7" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="320.7" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">1</text>
+<line x1="371.3" y1="162.0" x2="371.3" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="371.3" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">2</text>
+<line x1="422.0" y1="162.0" x2="422.0" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="422.0" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">3</text>
+<line x1="472.7" y1="162.0" x2="472.7" y2="168.0" stroke="#334155" stroke-width="1"/>
+<text x="472.7" y="179.0" font-size="10.5" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif">4</text>
+<line x1="267.0" y1="295.0" x2="273.0" y2="295.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="298.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-5</text>
+<line x1="267.0" y1="269.0" x2="273.0" y2="269.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="272.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-4</text>
+<line x1="267.0" y1="243.0" x2="273.0" y2="243.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="246.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-3</text>
+<line x1="267.0" y1="217.0" x2="273.0" y2="217.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="220.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-2</text>
+<line x1="267.0" y1="191.0" x2="273.0" y2="191.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="194.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">-1</text>
+<line x1="267.0" y1="139.0" x2="273.0" y2="139.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="142.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">1</text>
+<line x1="267.0" y1="113.0" x2="273.0" y2="113.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="116.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">2</text>
+<line x1="267.0" y1="87.0" x2="273.0" y2="87.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="90.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">3</text>
+<line x1="267.0" y1="61.0" x2="273.0" y2="61.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="64.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">4</text>
+<line x1="267.0" y1="35.0" x2="273.0" y2="35.0" stroke="#334155" stroke-width="1"/>
+<text x="263.0" y="38.5" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">5</text>
+<text x="264.0" y="178.0" font-size="10.5" text-anchor="end" fill="#475569" font-family="system-ui, sans-serif">O</text>
+<g clip-path="url(#clip-pg1d)">
+</g>
+<g clip-path="url(#clip-pg1d)">
+<path d="M 42.00 -17.00 L 43.09 -17.00 L 44.17 -17.00 L 45.26 -17.00 L 46.34 -17.00 L 47.43 -17.00 L 48.51 -17.00 L 49.60 -17.00 L 50.69 -17.00 L 51.77 -17.00 L 52.86 -17.00 L 53.94 -17.00 L 55.03 -17.00 L 56.11 -17.00 L 57.20 -17.00 L 58.29 -17.00 L 59.37 -17.00 L 60.46 -17.00 L 61.54 -17.00 L 62.63 -17.00 L 63.71 -17.00 L 64.80 -17.00 L 65.89 -17.00 L 66.97 -17.00 L 68.06 -17.00 L 69.14 -17.00 L 70.23 -17.00 L 71.31 -17.00 L 72.40 -17.00 L 73.49 -17.00 L 74.57 -17.00 L 75.66 -17.00 L 76.74 -17.00 L 77.83 -17.00 L 78.91 -17.00 L 80.00 -17.00 L 81.09 -17.00 L 82.17 -17.00 L 83.26 -17.00 L 84.34 -17.00 L 85.43 -17.00 L 86.51 -17.00 L 87.60 -17.00 L 88.69 -17.00 L 89.77 -17.00 L 90.86 -17.00 L 91.94 -17.00 L 93.03 -17.00 L 94.11 -17.00 L 95.20 -17.00 L 96.29 -17.00 L 97.37 -17.00 L 98.46 -17.00 L 99.54 -17.00 L 100.63 -17.00 L 101.71 -17.00 L 102.80 -14.14 L 103.89 -10.47 L 104.97 -6.83 L 106.06 -3.22 L 107.14 0.38 L 108.23 3.95 L 109.31 7.49 L 110.40 11.02 L 111.49 14.51 L 112.57 17.99 L 113.66 21.44 L 114.74 24.86 L 115.83 28.27 L 116.91 31.65 L 118.00 35.00 L 119.09 38.33 L 120.17 41.64 L 121.26 44.92 L 122.34 48.18 L 123.43 51.42 L 124.51 54.63 L 125.60 57.82 L 126.69 60.98 L 127.77 64.12 L 128.86 67.23 L 129.94 70.33 L 131.03 73.40 L 132.11 76.44 L 133.20 79.46 L 134.29 82.46 L 135.37 85.43 L 136.46 88.38 L 137.54 91.30 L 138.63 94.20 L 139.71 97.08 L 140.80 99.94 L 141.89 102.76 L 142.97 105.57 L 144.06 108.35 L 145.14 111.11 L 146.23 113.84 L 147.31 116.55 L 148.40 119.24 L 149.49 121.90 L 150.57 124.54 L 151.66 127.16 L 152.74 129.75 L 153.83 132.31 L 154.91 134.86 L 156.00 137.38 L 157.09 139.87 L 158.17 142.34 L 159.26 144.79 L 160.34 147.21 L 161.43 149.61 L 162.51 151.99 L 163.60 154.34 L 164.69 156.67 L 165.77 158.97 L 166.86 161.25 L 167.94 163.51 L 169.03 165.74 L 170.11 167.95 L 171.20 170.14 L 172.29 172.30 L 173.37 174.43 L 174.46 176.55 L 175.54 178.64 L 176.63 180.70 L 177.71 182.74 L 178.80 184.76 L 179.89 186.75 L 180.97 188.72 L 182.06 190.67 L 183.14 192.59 L 184.23 194.49 L 185.31 196.36 L 186.40 198.22 L 187.49 200.04 L 188.57 201.84 L 189.66 203.62 L 190.74 205.38 L 191.83 207.11 L 192.91 208.82 L 194.00 210.50 L 195.09 212.16 L 196.17 213.80 L 197.26 215.41 L 198.34 216.99 L 199.43 218.56 L 200.51 220.10 L 201.60 221.62 L 202.69 223.11 L 203.77 224.58 L 204.86 226.02 L 205.94 227.44 L 207.03 228.84 L 208.11 230.21 L 209.20 231.56 L 210.29 232.89 L 211.37 234.19 L 212.46 235.46 L 213.54 236.72 L 214.63 237.95 L 215.71 239.15 L 216.80 240.34 L 217.89 241.49 L 218.97 242.63 L 220.06 243.74 L 221.14 244.82 L 222.23 245.89 L 223.31 246.93 L 224.40 247.94 L 225.49 248.93 L 226.57 249.90 L 227.66 250.84 L 228.74 251.76 L 229.83 252.66 L 230.91 253.53 L 232.00 254.38 L 233.09 255.20 L 234.17 256.00 L 235.26 256.77 L 236.34 257.53 L 237.43 258.26 L 238.51 258.96 L 239.60 259.64 L 240.69 260.30 L 241.77 260.93 L 242.86 261.54 L 243.94 262.12 L 245.03 262.68 L 246.11 263.22 L 247.20 263.74 L 248.29 264.22 L 249.37 264.69 L 250.46 265.13 L 251.54 265.55 L 252.63 265.94 L 253.71 266.31 L 254.80 266.66 L 255.89 266.98 L 256.97 267.28 L 258.06 267.56 L 259.14 267.81 L 260.23 268.03 L 261.31 268.24 L 262.40 268.42 L 263.49 268.57 L 264.57 268.70 L 265.66 268.81 L 266.74 268.89 L 267.83 268.95 L 268.91 268.99 L 270.00 269.00 L 271.09 268.99 L 272.17 268.95 L 273.26 268.89 L 274.34 268.81 L 275.43 268.70 L 276.51 268.57 L 277.60 268.42 L 278.69 268.24 L 279.77 268.03 L 280.86 267.81 L 281.94 267.56 L 283.03 267.28 L 284.11 266.98 L 285.20 266.66 L 286.29 266.31 L 287.37 265.94 L 288.46 265.55 L 289.54 265.13 L 290.63 264.69 L 291.71 264.22 L 292.80 263.74 L 293.89 263.22 L 294.97 262.68 L 296.06 262.12 L 297.14 261.54 L 298.23 260.93 L 299.31 260.30 L 300.40 259.64 L 301.49 258.96 L 302.57 258.26 L 303.66 257.53 L 304.74 256.77 L 305.83 256.00 L 306.91 255.20 L 308.00 254.38 L 309.09 253.53 L 310.17 252.66 L 311.26 251.76 L 312.34 250.84 L 313.43 249.90 L 314.51 248.93 L 315.60 247.94 L 316.69 246.93 L 317.77 245.89 L 318.86 244.82 L 319.94 243.74 L 321.03 242.63 L 322.11 241.49 L 323.20 240.34 L 324.29 239.15 L 325.37 237.95 L 326.46 236.72 L 327.54 235.46 L 328.63 234.19 L 329.71 232.89 L 330.80 231.56 L 331.89 230.21 L 332.97 228.84 L 334.06 227.44 L 335.14 226.02 L 336.23 224.58 L 337.31 223.11 L 338.40 221.62 L 339.49 220.10 L 340.57 218.56 L 341.66 216.99 L 342.74 215.41 L 343.83 213.80 L 344.91 212.16 L 346.00 210.50 L 347.09 208.82 L 348.17 207.11 L 349.26 205.38 L 350.34 203.62 L 351.43 201.84 L 352.51 200.04 L 353.60 198.22 L 354.69 196.36 L 355.77 194.49 L 356.86 192.59 L 357.94 190.67 L 359.03 188.72 L 360.11 186.75 L 361.20 184.76 L 362.29 182.74 L 363.37 180.70 L 364.46 178.64 L 365.54 176.55 L 366.63 174.43 L 367.71 172.30 L 368.80 170.14 L 369.89 167.95 L 370.97 165.74 L 372.06 163.51 L 373.14 161.25 L 374.23 158.97 L 375.31 156.67 L 376.40 154.34 L 377.49 151.99 L 378.57 149.61 L 379.66 147.21 L 380.74 144.79 L 381.83 142.34 L 382.91 139.87 L 384.00 137.38 L 385.09 134.86 L 386.17 132.31 L 387.26 129.75 L 388.34 127.16 L 389.43 124.54 L 390.51 121.90 L 391.60 119.24 L 392.69 116.55 L 393.77 113.84 L 394.86 111.11 L 395.94 108.35 L 397.03 105.57 L 398.11 102.76 L 399.20 99.94 L 400.29 97.08 L 401.37 94.20 L 402.46 91.30 L 403.54 88.38 L 404.63 85.43 L 405.71 82.46 L 406.80 79.46 L 407.89 76.44 L 408.97 73.40 L 410.06 70.33 L 411.14 67.23 L 412.23 64.12 L 413.31 60.98 L 414.40 57.82 L 415.49 54.63 L 416.57 51.42 L 417.66 48.18 L 418.74 44.92 L 419.83 41.64 L 420.91 38.33 L 422.00 35.00 L 423.09 31.65 L 424.17 28.27 L 425.26 24.86 L 426.34 21.44 L 427.43 17.99 L 428.51 14.51 L 429.60 11.01 L 430.69 7.49 L 431.77 3.95 L 432.86 0.38 L 433.94 -3.22 L 435.03 -6.83 L 436.11 -10.47 L 437.20 -14.14 L 438.29 -17.00 L 439.37 -17.00 L 440.46 -17.00 L 441.54 -17.00 L 442.63 -17.00 L 443.71 -17.00 L 444.80 -17.00 L 445.89 -17.00 L 446.97 -17.00 L 448.06 -17.00 L 449.14 -17.00 L 450.23 -17.00 L 451.31 -17.00 L 452.40 -17.00 L 453.49 -17.00 L 454.57 -17.00 L 455.66 -17.00 L 456.74 -17.00 L 457.83 -17.00 L 458.91 -17.00 L 460.00 -17.00 L 461.09 -17.00 L 462.17 -17.00 L 463.26 -17.00 L 464.34 -17.00 L 465.43 -17.00 L 466.51 -17.00 L 467.60 -17.00 L 468.69 -17.00 L 469.77 -17.00 L 470.86 -17.00 L 471.94 -17.00 L 473.03 -17.00 L 474.11 -17.00 L 475.20 -17.00 L 476.29 -17.00 L 477.37 -17.00 L 478.46 -17.00 L 479.54 -17.00 L 480.63 -17.00 L 481.71 -17.00 L 482.80 -17.00 L 483.89 -17.00 L 484.97 -17.00 L 486.06 -17.00 L 487.14 -17.00 L 488.23 -17.00 L 489.31 -17.00 L 490.40 -17.00 L 491.49 -17.00 L 492.57 -17.00 L 493.66 -17.00 L 494.74 -17.00 L 495.83 -17.00 L 496.91 -17.00 L 498.00 -17.00" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="168.7" cy="165.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="371.3" cy="165.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="270.0" cy="269.0" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
+<div class="graph-legend"><span class="leg-item"><span class="leg-swatch leg-blue"></span> \(y = f(x)\)</span></div></div>
+
+          <div class="checklist-wrap">
+            <div class="checklist-head">
+              <span>Spunta cosa sei riuscito a fare</span>
+              <span class="progress-text">0 / 5 completati</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" onchange="updateProgress('card-1D')"><span>Dominio</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1D')"><span>Simmetrie</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1D')"><span>Intersezioni con gli assi</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1D')"><span>Segno della funzione</span></label>
+<label class="check-item"><input type="checkbox" onchange="updateProgress('card-1D')"><span>Limiti a &#177;∞ e asintoti</span></label>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 1" data-open-label="💡 Nascondi indizio 1"
+              onclick="togglePanel('h1-1D', this)">💡 Indizio 1</button>
+            <button type="button" class="btn btn-hint"
+              data-closed-label="💡 Indizio 2" data-open-label="💡 Nascondi indizio 2"
+              onclick="togglePanel('h2-1D', this)">💡 Indizio 2</button>
+            <button type="button" class="btn btn-sol"
+              data-closed-label="✅ Mostra soluzione" data-open-label="🔒 Nascondi soluzione"
+              onclick="togglePanel('sol-1D', this)">✅ Mostra soluzione</button>
+          </div>
+          <div id="h1-1D" class="panel panel-hint">
+            <strong class="tag">Indizio 1:</strong> Osserva se la parte di grafico a destra dell'asse \(y\) è lo specchio della parte a sinistra: se sì, che tipo di simmetria è? Conta poi i tre pallini blu sugli assi.
+          </div>
+          <div id="h2-1D" class="panel panel-hint">
+            <strong class="tag">Indizio 2:</strong> Guarda la parte di parabola che si trova sotto l'asse \(x\): è compresa tra i due zeri. Per \(x \to -\infty\) e \(x \to +\infty\) entrambi i rami salgono senza fermarsi verso l'alto.
+          </div>
+          <div id="sol-1D" class="panel panel-sol">
+            <h3 class="sol-title">Soluzione — Quesito 1D — Lettura del grafico (simmetria e andamento)</h3>
+            <div class="sol-step"><h4>Dominio</h4><div>La curva non presenta interruzioni né asintoti verticali: \[D = \mathbb{R}\]</div></div>
+<div class="sol-step"><h4>Simmetrie</h4><div>Il grafico è simmetrico rispetto all'asse \(y\): la funzione è <strong>pari</strong> (\(f(-x) = f(x)\)).</div></div>
+<div class="sol-step"><h4>Intersezioni con gli assi cartesiani</h4><div><ul><li>Asse \(y\): \(A(0, -4)\).</li><li>Asse \(x\): \(B(-2, 0)\) e \(C(2, 0)\).</li></ul></div></div>
+<div class="sol-step"><h4>Segno della funzione</h4><div><ul><li>\(f(x) > 0\) per \(x < -2\) oppure \(x > 2\).</li><li>\(f(x) = 0\) per \(x = \pm 2\).</li><li>\(f(x) < 0\) per \(-2 < x < 2\).</li></ul></div></div>
+<div class="sol-step"><h4>Limiti per x → &#177;∞ e asintoti</h4><div>\[\lim_{x \to -\infty} f(x) = +\infty \qquad \lim_{x \to +\infty} f(x) = +\infty\] Non ci sono asintoti né verticali né orizzontali.</div></div>
+
+          </div>
+        </section>
+
+    <nav class="pager">
+      <span></span>
+      <button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+      <a class="btn btn-primary" href="esercitazione_2.html">Esercitazione successiva →</a>
+    </nav>
+    <footer class="page-foot">
+      5ª Liceo delle Scienze Umane — Opzione Economico-Sociale · Studio di funzioni algebriche (senza asintoti obliqui né forma 0/0)
+    </footer>
+  </div>
+  <script>function togglePanel(id, btn) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.toggle('open');
+  if (btn && btn.dataset.openLabel && btn.dataset.closedLabel) {
+    btn.textContent = isOpen ? btn.dataset.openLabel : btn.dataset.closedLabel;
+  }
+}
+function toggleZones(svgId, btn) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const hidden = svg.classList.toggle('hide-zones');
+  btn.textContent = hidden ? 'Mostra zone escluse dal segno' : 'Nascondi zone escluse dal segno';
+}
+function updateProgress(cardId) {
+  const card = document.getElementById(cardId);
+  const checks = card.querySelectorAll('input[type="checkbox"]');
+  let done = 0;
+  checks.forEach(cb => {
+    const lbl = cb.closest('.check-item');
+    if (cb.checked) { done++; lbl.classList.add('done'); }
+    else { lbl.classList.remove('done'); }
+  });
+  const pct = Math.round((done / checks.length) * 100);
+  card.querySelector('.progress-fill').style.width = pct + '%';
+  card.querySelector('.progress-text').textContent = done + ' / ' + checks.length + ' completati';
+}</script>
+</body>
+</html>
